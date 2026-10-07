@@ -1,0 +1,8 @@
+# Single-node Kafka in KRaft mode (no Zookeeper needed)
+# Check the latest tag on Docker Hub (apache/kafka) if this one is old
+services:
+  kafka:
+    image: apache/kafka:3.9.1
+    container_name: kafka
+    ports:
+      - "9092:9092"
