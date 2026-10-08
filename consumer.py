@@ -1,5 +1,6 @@
 from confluent_kafka import Consumer
 import json
+from validate import data_validation
 
 TOPIC = 'orders'
 
@@ -19,8 +20,16 @@ try:
         if msg.error():
             print(f"Error: {msg.error()}")
             continue
-        data = json.loads(msg.value().decode('utf-8'))
-        print(f'Received: {data}')
+
+        try:
+            data = json.loads(msg.value().decode('utf-8'))
+            result, reason = data_validation(data)
+            if result:
+                print(f"✅ VALID: {data}")
+            else:
+                print(f"❌ INVALID: {data} and \nREASON: {reason}")
+        except json.JSONDecodeError:
+            print("Invalid json value")
 except KeyboardInterrupt:
     pass
 finally:

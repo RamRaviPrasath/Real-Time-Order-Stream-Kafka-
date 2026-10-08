@@ -48,19 +48,18 @@ try:
     while True:
         selected_product = random.choice(order_items)
         quantity = random.randint(1, 10)
-        new_order_id = -order_id if random.random() < 0.5 else order_id
         event = {
-            "order_id" : new_order_id,
-            "customer_id" : f"CUST-{faker.numerify('####')}",
-            "product" : selected_product["product_name"],
-            "quantity" : quantity,
-            "amount" : selected_product["product_amount"],
+            "order_id" : None if random.random() < 0.5 else order_id,
+            "customer_id" : f"CUST-10{random.randint(10, 20)}",
+            "product" : None if random.random() < 0.5 else selected_product["product_name"],
+            "quantity" : -quantity if random.random() < 0.5 else quantity,
+            "amount" : -selected_product["product_amount"] if random.random() < 0.5 else selected_product["product_amount"],
             "event_time" : faker.date_time_this_year().date().isoformat()
         }
         
         producer.produce(
             topic=TOPIC, 
-            key= str(event["order_id"]),
+            key= str(event["customer_id"]),
             value= json.dumps(event), 
             callback=on_delivery
         )
