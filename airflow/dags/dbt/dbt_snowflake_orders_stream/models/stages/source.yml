@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: order_snowflake
+    database: ORDERS_STREAM
+    schema: RAW
+    
+    tables:
+      - name: ORDERS_RAW        

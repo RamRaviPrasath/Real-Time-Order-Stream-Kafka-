@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Aggregated order revenue"
+    columns: 
+      - name: order_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
