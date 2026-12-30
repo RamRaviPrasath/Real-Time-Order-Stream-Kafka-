@@ -113,7 +113,7 @@ try:
         try:
             data = json.loads(msg.value().decode("utf-8"))
         except (json.JSONDecodeError, UnicodeDecodeError):
-            send_to_dlq(msg.value().decode("utf-8", errors="replace"), "Corrept Json")
+            send_to_dlq({"data": msg.value().decode("utf-8", errors="replace"), "reason": "Corrupt JSON"})
         else:
             ok, reason = data_validation(data)
             if ok:

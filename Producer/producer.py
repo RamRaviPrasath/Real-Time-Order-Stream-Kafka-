@@ -61,7 +61,7 @@ def on_delivery(err, msg):
         print(f"Sent to {msg.topic()} [partition {msg.partition()}] offset {msg.offset()}")
 
 try:
-    if MODE is "test":
+    if MODE == "test":
         for r in TEST_MESSAGES:
             producer.produce(
                 topic= TOPIC,
